@@ -1,5 +1,115 @@
 /* PF2E Quest Tracker Styles */
 
 .pf2e-quest-tracker {
-  /* Module-specific styling */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pf2e-quest-tracker .dialog-header {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 10px;
+}
+
+.pf2e-quest-tracker .dialog-header h1.title {
+  margin: 0;
+  font-size: 18px;
+  color: var(--color-text-primary);
+}
+
+.pf2e-quest-tracker .dialog-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.pf2e-quest-tracker .quest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf2e-quest-tracker .no-quests {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.pf2e-quest-tracker .quest-card {
+  background: var(--color-background-lighter);
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.pf2e-quest-tracker .quest-card h3.quest-title {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  color: var(--color-text-primary);
+}
+
+.pf2e-quest-tracker .quest-description {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.pf2e-quest-tracker .quest-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.pf2e-quest-tracker .status-active {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.pf2e-quest-tracker .completed-badge {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.pf2e-quest-tracker .dialog-footer {
+  border-top: 1px solid var(--color-border-light);
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pf2e-quest-tracker .add-quest,
+.pf2e-quest-tracker .close {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pf2e-quest-tracker .add-quest {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.pf2e-quest-tracker .add-quest:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.pf2e-quest-tracker .close {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.pf2e-quest-tracker .close:hover {
+  background-color: var(--color-border-lighter);
+  color: var(--color-text-primary);
 }

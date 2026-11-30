@@ -1,0 +1,31 @@
+<div class="pf2e-quest-tracker">
+  <header class="dialog-header">
+    <h1 class="title">PF2E Quest Tracker</h1>
+  </header>
+  
+  <section class="dialog-content">
+    <div class="quest-list">
+      {{#each quests as |quest id|}}
+        <div class="quest-card" data-id="{{quest.id}}">
+          <h3 class="quest-title">{{quest.title}}</h3>
+          <p class="quest-description">{{quest.description}}</p>
+          <div class="quest-meta">
+            <span class="status-{{quest.status}}">{{quest.status}}</span>
+            {{#if quest.completed}}
+              <span class="completed-badge">✓ Completed</span>
+            {{/if}}
+          </div>
+        </div>
+      {{else}}
+        <p class="no-quests">No quests tracking yet. Add one to get started!</p>
+      {{/each}}
+    </div>
+  </section>
+  
+  <footer class="dialog-footer">
+    <button class="add-quest" type="button">
+      <i class="fa-solid fa-plus"></i> Add Quest
+    </button>
+    <button class="close" type="button">Close</button>
+  </footer>
+</div>
