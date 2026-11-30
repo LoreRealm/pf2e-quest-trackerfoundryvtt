@@ -1,0 +1,95 @@
+name: Verify Module
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  verify-manifest:
+    name: Validate module.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Check manifest exists
+        run: |
+          if [ ! -f "module.json" ]; then
+            echo "ERROR: module.json not found"
+            exit 1
+          fi
+      
+      - name: Validate JSON syntax
+        run: |
+          if ! python3 -c "import json; json.load(open('module.json'))"; then
+            echo "ERROR: Invalid JSON in module.json"
+            exit 1
+          fi
+      
+      - name: Check required fields
+        run: |
+          python3 -c "
+          import json
+          with open('module.json') as f:
+            manifest = json.load(f)
+          
+          required = ['id', 'title', 'description', 'version', 'compatibility', 'authors']
+          for field in required:
+            if field not in manifest:
+              print(f'ERROR: Missing required field: {field}')
+              exit(1)
+          
+          # Check compatibility structure
+          comp = manifest['compatibility']
+          if 'minimum' not in comp or 'verified' not in comp:
+            print('ERROR: compatibility must have minimum and verified')
+            exit(1)
+          
+          print(f'Manifest valid for {manifest[\"title\"]} v{manifest[\"version\"]}')
+          "
+        shell: python
+
+  verify-structure:
+    name: Check file structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Verify esmodules entry point exists
+        run: |
+          if [ ! -f "module.js" ]; then
+            echo "ERROR: module.js not found"
+            exit 1
+          fi
+          
+          # Check for UI components
+          if [ ! -f "quest-app.js" ]; then
+            echo "WARNING: quest-app.js not found (UI may be broken)"
+          fi
+      
+      - name: Verify styles.css exists
+        run: |
+          if [ ! -f "styles.css" ]; then
+            echo "ERROR: styles.css not found"
+            exit 1
+          fi
+
+  verify-templates:
+    name: Check template files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Verify templates directory
+        run: |
+          TEMPLATES_DIR="modules/pf2e-quest-tracker/templates"
+          if [ ! -d "$TEMPLATES_DIR" ]; then
+            echo "ERROR: Templates directory not found at $TEMPLATES_DIR"
+            exit 1
+          fi
+          
+          if [ ! -f "${TEMPLATES_DIR}/quest-tracker.html" ]; then
+            echo "ERROR: quest-tracker.html template missing"
+            exit 1
+          fi
