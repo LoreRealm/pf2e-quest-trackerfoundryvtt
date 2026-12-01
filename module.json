@@ -1,23 +1,24 @@
 {
-  "id": "pf2e-quest-tracker",
-  "title": "PF2E Quest Tracker",
-  "description": "Track quests, objectives, and campaign progress for Pathfinder 2nd Edition campaigns.",
-  "version": "1.0.0",
-  "downloadURL": "https://github.com/LoreRealm/pf2e-quest-trackerfoundryvtt/releases/latest/download/pf2e-quest-tracker.zip",
-  "manifestURL": "https://raw.githubusercontent.com/LoreRealm/pf2e-quest-trackerfoundryvtt/main/module.json",
-  "authors": [
-    {
-      "name": "LoreRealm"
-    }
-  ],
-  "compatibility": {
-    "minimum": "14",
-    "verified": "14"
-  },
-  "esmodules": [
-    "module.js"
-  ],
-  "styles": [
-    "styles.css"
-  ]
+    "id": "pf2e-quest-tracker",
+    "title": "PF2E Quest Tracker",
+    "description": "Track quests, objectives, and campaign progress for Pathfinder 2nd Edition campaigns.",
+    "version": "1.0.1",
+    "downloadURL": "https://github.com/LoreRealm/pf2e-quest-trackerfoundryvtt/releases/latest/download/pf2e-quest-tracker.zip",
+    "manifestURL": "https://raw.githubusercontent.com/LoreRealm/pf2e-quest-trackerfoundryvtt/main/module.json",
+    "authors": [
+        {
+            "name": "LoreRealm"
+        }
+    ],
+    "compatibility": {
+        "minimum": "14",
+        "verified": "14"
+    },
+    "esmodules": [
+        "module.js"
+    ],
+    "styles": [
+        "styles.css"
+    ],
+    "download": "https://github.com/LoreRealm/pf2e-quest-trackerfoundryvtt/releases/download/v1.0.1/module-v1.0.1.zip"
 }
