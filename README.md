@@ -1,30 +1,26 @@
 # PF2E Quest Tracker
 
-Track quests, objectives, and campaign progress for Pathfinder 2nd Edition campaigns.
-
-## Features
-
-- Create and manage quest chains
-- Track objective completion status
-- Set quest priorities and deadlines
-- Link quests to NPCs and locations
+Track quests, objectives, and story arcs for Pathfinder 2nd Edition campaigns.
 
 ## Installation
 
-1. Download the latest release from the [GitHub repository](https://github.com/LoreRealm/pf2e-quest-trackerfoundryvtt)
-2. In Foundry VTT, go to Game Settings > Modules
-3. Install the module from the zip file
-4. Enable the module for your world
+This module is provided for personal use. To install:
 
-## Requirements
+1. Download the latest release ZIP from this repository
+2. In Foundry VTT Setup → Modules, click "Install Module"
+3. Upload the ZIP file
 
-- Foundry VTT v14.371 or later
-- PF2e System v6.1.0 or later
+## Personal Use Notice
 
-## Author
+This module is intended for **personal campaign use only**. You may:
+- Use it on your personal Foundry server
+- Modify it for your own games
+- Share installation instructions with your players
 
-LoreRealm
+You may NOT distribute or sell this module.
 
-## License
+---
 
-MIT License
+**Version**: 1.0.0  \
+**Foundry VTT**: v14+  \
+**Author**: LoreRealm
