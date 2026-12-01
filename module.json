@@ -3,6 +3,7 @@
   "title": "PF2E Quest Tracker",
   "description": "Track quests, objectives, and campaign progress for Pathfinder 2nd Edition campaigns.",
   "version": "1.0.0",
+  "manifestURL": "https://raw.githubusercontent.com/LoreRealm/pf2e-quest-tracker/main/module.json",
   "authors": [
     {
       "name": "LoreRealm"
