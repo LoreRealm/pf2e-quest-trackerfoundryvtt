@@ -33,7 +33,7 @@ export class QuestManager {
     const quest = this.quests.get(id);
     if (!quest) return null;
     
-    const updated = mergeObject(quest, updates, { overwrite: true });
+    const updated = foundry.utils.mergeObject(quest, updates, { overwrite: true });
     updated.updatedAt = Date.now();
     this.quests.set(id, updated);
     await this._save();

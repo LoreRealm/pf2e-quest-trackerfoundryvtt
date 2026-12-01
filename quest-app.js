@@ -1,8 +1,11 @@
 // Quest Tracker Application
+import { Application } from 'foundry';
+
+const { mergeObject } = foundry.utils;
 
 export class QuestTrackerApp extends Application {
   static get defaultOptions() {
-    return mergeObject(super.defaultOptions, {
+    return foundry.utils.mergeObject(super.defaultOptions, {
       id: 'pf2e-quest-tracker',
       title: 'PF2E Quest Tracker',
       template: 'modules/pf2e-quest-tracker/templates/quest-tracker.html',
@@ -20,7 +23,7 @@ export class QuestTrackerApp extends Application {
     // Get all quests from the manager
     const quests = Array.from(game.pf2eQuestTracker.quests.values());
     
-    return mergeObject(data, {
+    return foundry.utils.mergeObject(data, {
       quests: quests,
       title: 'PF2E Quest Tracker',
     });
