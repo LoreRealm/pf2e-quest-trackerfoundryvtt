@@ -4,6 +4,7 @@
     "description": "Track quests, objectives, and campaign progress for Pathfinder 2nd Edition campaigns.",
     "version": "1.0.10",
     "manifest": "https://raw.githubusercontent.com/LoreRealm/pf2e-quest-trackerfoundryvtt/main/module.json",
+    "url": "https://github.com/LoreRealm/pf2e-quest-trackerfoundryvtt",
     "authors": [
         {
             "name": "LoreRealm"

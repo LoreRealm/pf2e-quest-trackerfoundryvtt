@@ -10,25 +10,13 @@ export class QuestTrackerSettings {
       type: Boolean,
       default: false
     });
-    
-    game.settings.register('pf2e-quest-tracker', 'apiKey', {
-      name: 'API Key',
-      hint: 'Enter your API key for authentication',
+
+    // Internal storage for the quest list (not shown in the settings UI).
+    game.settings.register('pf2e-quest-tracker', 'quests', {
       scope: 'world',
-      config: true,
-      type: String,
-      default: '',
-      placeholder: 'Enter API key'
-    });
-    
-    game.settings.register('pf2e-quest-tracker', 'expectedApiKey', {
-      name: 'Expected API Key',
-      hint: 'The required API key to access this module',
-      scope: 'world',
-      config: true,
-      type: String,
-      default: '',
-      placeholder: 'Enter required API key'
+      config: false,
+      type: Array,
+      default: []
     });
   }
 }

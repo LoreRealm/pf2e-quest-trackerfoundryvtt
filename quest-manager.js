@@ -1,4 +1,6 @@
-﻿// Quest management system
+// Quest management system
+
+const MODULE_ID = 'pf2e-quest-tracker';
 
 export class QuestManager {
   constructor() {
@@ -6,10 +8,10 @@ export class QuestManager {
   }
 
   // Add a new quest
-  async addQuest(questData) {
+  async addQuest(questData = {}) {
     const id = foundry.utils.randomID();
     const quest = {
-      id: id,
+      id,
       title: questData.title || 'New Quest',
       description: questData.description || '',
       status: questData.status || 'active', // active, completed, abandoned
@@ -17,7 +19,7 @@ export class QuestManager {
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
-    
+
     this.quests.set(id, quest);
     await this._save();
     return quest;
@@ -32,7 +34,7 @@ export class QuestManager {
   async updateQuest(id, updates) {
     const quest = this.quests.get(id);
     if (!quest) return null;
-    
+
     const updated = foundry.utils.mergeObject(quest, updates, { overwrite: true });
     updated.updatedAt = Date.now();
     this.quests.set(id, updated);
@@ -43,7 +45,7 @@ export class QuestManager {
   // Remove a quest
   async removeQuest(id) {
     if (!this.quests.has(id)) return false;
-    
+
     this.quests.delete(id);
     await this._save();
     return true;
@@ -54,23 +56,18 @@ export class QuestManager {
     return Array.from(this.quests.values());
   }
 
-  // Save quests to world settings
+  // Save quests to world settings (GM only; Foundry rejects world writes from players)
   async _save() {
-    const questsData = Array.from(this.quests.entries()).map(([id, quest]) => ({
-      id: id,
-      data: quest,
-    }));
-    
-    await game.settings.set('pf2e-quest-tracker', 'quests', questsData);
+    await game.settings.set(MODULE_ID, 'quests', this.getAllQuests());
   }
 
   // Load quests from world settings
-  async _load() {
-    const storedQuests = await game.settings.get('pf2e-quest-tracker', 'quests') || [];
+  _load() {
+    const stored = game.settings.get(MODULE_ID, 'quests') || [];
     this.quests.clear();
-    
-    for (const { id, data } of storedQuests) {
-      this.quests.set(id, data);
+
+    for (const quest of stored) {
+      if (quest?.id) this.quests.set(quest.id, quest);
     }
   }
 }

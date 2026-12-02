@@ -1,80 +1,75 @@
-﻿// PF2E Quest Tracker Module
+// PF2E Quest Tracker Module
 
 import { QuestTrackerSettings } from './settings.js';
 import { QuestManager } from './quest-manager.js';
 import { QuestTrackerApp } from './quest-app.js';
 
-console.groupCollapsed('%c PF2E Quest Tracker %c Loading...', 'background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px;', 'background: #transparent; color: inherit;');
-console.log('PF2E Quest Tracker loading...');
+const MODULE_ID = 'pf2e-quest-tracker';
+const BUTTON_ID = 'pf2e-quest-tracker-btn';
+const TAG = 'PF2E Quest Tracker |';
 
-// API key validation
-const validateApiKey = () => {
-  const storedKey = game.settings.get('pf2e-quest-tracker', 'apiKey');
-  const expectedKey = game.settings.get('pf2e-quest-tracker', 'expectedApiKey');
-  
-  if (!storedKey || !expectedKey) return false;
-  return storedKey === expectedKey;
-};
+let app = null;
 
-// Register settings during Foundry's init hook
-Hooks.on('init', () => {
-  console.log('%c PF2E Quest Tracker %c Init hook fired', 'background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px;', 'color: #10b981;');
-  try {
-    QuestTrackerSettings.register();
-    game.pf2eQuestTracker = new QuestManager();
-    console.log('%c PF2E Quest Tracker %c Settings registered, QuestManager initialized', 'background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px;', 'color: #10b981;');
-  } catch (err) {
-    console.error('%c PF2E Quest Tracker %c Init error:', 'background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px;', 'color: #ef4444;', err);
-  }
-});
+function openTracker() {
+  // Reuse a single window; the V1 Application id is fixed, so a second
+  // instance would collide with the first.
+  app ??= new QuestTrackerApp();
+  app.render(true);
+}
 
-// Add sidebar button when ready
-const injectButton = () => {
-  if (document.querySelector('#pf2e-quest-tracker-btn')) return;
+// Add the sidebar button. Safe to call repeatedly (sidebar re-renders).
+function injectButton() {
+  if (document.querySelector(`#${BUTTON_ID}`)) return;
 
-  const menu = document.querySelector('#sidebar-tabs ol') || document.querySelector('#sidebar-tabs menu');
+  const menu = document.querySelector('#sidebar-tabs menu') || document.querySelector('#sidebar-tabs ol');
   if (!menu) {
-    console.warn('PF2E Quest Tracker | Could not find sidebar menu');
+    console.warn(`${TAG} Could not find sidebar menu`);
     return;
   }
 
   const li = document.createElement('li');
   const btn = document.createElement('button');
-  btn.id = 'pf2e-quest-tracker-btn';
+  btn.id = BUTTON_ID;
   btn.type = 'button';
   btn.className = 'ui-control plain icon fa-solid fa-scroll';
   btn.setAttribute('data-tooltip', 'Quest Tracker');
   btn.setAttribute('data-tooltip-direction', 'LEFT');
   btn.setAttribute('aria-label', 'Quest Tracker');
-  btn.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    if (!validateApiKey()) {
-      ui.notifications.error('PF2E Quest Tracker: Invalid or missing API key');
-      console.warn('PF2E Quest Tracker | Blocked - invalid API key');
-      return;
-    }
-    
-    const app = new QuestTrackerApp();
-    app.render(true);
+  btn.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    openTracker();
   });
 
   li.appendChild(btn);
   menu.appendChild(li);
-  console.log('PF2E Quest Tracker | Button injected');
-};
+  console.log(`${TAG} Button injected`);
+}
 
-Hooks.once('ready', async () => {
-  console.log('%c PF2E Quest Tracker %c Ready hook fired - injecting button', 'background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px;', 'color: #10b981;');
+Hooks.once('init', () => {
   try {
-    await game.pf2eQuestTracker._load().catch(() => {});
-    injectButton();
-    Hooks.on('renderSidebar', injectButton);
-    console.log('%c PF2E Quest Tracker %c Ready complete', 'background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px;', 'color: #10b981;');
+    QuestTrackerSettings.register();
+    game.pf2eQuestTracker = new QuestManager();
+    console.log(`${TAG} Initialized`);
   } catch (err) {
-    console.error('%c PF2E Quest Tracker %c Ready error:', 'background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px;', 'color: #ef4444;', err);
+    console.error(`${TAG} Init error:`, err);
   }
-  console.groupEnd();
 });
 
+Hooks.once('ready', () => {
+  try {
+    game.pf2eQuestTracker._load();
+    injectButton();
+    Hooks.on('renderSidebar', injectButton);
+    console.log(`${TAG} Ready`);
+  } catch (err) {
+    console.error(`${TAG} Ready error:`, err);
+  }
+});
+
+// Keep every connected client in sync when the GM changes the quest list.
+Hooks.on('updateSetting', (setting) => {
+  if (setting.key !== `${MODULE_ID}.quests`) return;
+  game.pf2eQuestTracker?._load();
+  if (app?.rendered) app.render();
+});
