@@ -1,4 +1,4 @@
-// Quest management system
+﻿// Quest management system
 
 export class QuestManager {
   constructor() {
@@ -7,7 +7,7 @@ export class QuestManager {
 
   // Add a new quest
   async addQuest(questData) {
-    const id = game.utils.randomId();
+    const id = foundry.utils.randomID();
     const quest = {
       id: id,
       title: questData.title || 'New Quest',

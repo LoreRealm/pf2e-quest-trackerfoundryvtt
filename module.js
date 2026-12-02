@@ -1,4 +1,4 @@
-// PF2E Quest Tracker Module
+﻿// PF2E Quest Tracker Module
 
 import { QuestTrackerSettings } from './settings.js';
 import { QuestManager } from './quest-manager.js';
@@ -65,9 +65,10 @@ const injectButton = () => {
   console.log('PF2E Quest Tracker | Button injected');
 };
 
-Hooks.once('ready', () => {
+Hooks.once('ready', async () => {
   console.log('%c PF2E Quest Tracker %c Ready hook fired - injecting button', 'background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px;', 'color: #10b981;');
   try {
+    await game.pf2eQuestTracker._load().catch(() => {});
     injectButton();
     Hooks.on('renderSidebar', injectButton);
     console.log('%c PF2E Quest Tracker %c Ready complete', 'background: #7c3aed; color: white; padding: 2px 6px; border-radius: 4px;', 'color: #10b981;');
